@@ -1,0 +1,565 @@
+/* ==========================================================================
+   Дашборд: приветственный баннер, метрики и графики
+   ========================================================================== */
+
+.hero-panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  overflow: hidden;
+  padding: 28px 32px;
+  border-radius: 24px;
+  background: var(--hero-gradient);
+  color: #ffffff;
+  box-shadow: 0 22px 45px -22px rgba(79, 70, 229, 0.65);
+}
+
+.hero-panel::before,
+.hero-panel::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.09);
+  pointer-events: none;
+}
+
+.hero-panel::before {
+  top: -180px;
+  right: 14%;
+  width: 320px;
+  height: 320px;
+}
+
+.hero-panel::after {
+  right: -50px;
+  bottom: -110px;
+  width: 200px;
+  height: 200px;
+}
+
+.hero-panel__content {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero-panel h2 {
+  margin: 12px 0 8px;
+  font-size: clamp(21px, 2.3vw, 28px);
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.hero-panel p {
+  max-width: 640px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.hero-panel__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 650;
+  transition: background-color 0.18s ease, gap 0.18s ease;
+}
+
+.hero-panel__link:hover {
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.hero-panel__progress {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.hero-panel__progress small {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.progress-ring {
+  display: grid;
+  place-items: center;
+  width: 118px;
+  height: 118px;
+  padding: 8px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.progress-ring__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--hero-ring-inner);
+  backdrop-filter: blur(4px);
+}
+
+.progress-ring__inner strong {
+  font-size: 25px;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.progress-ring__inner span {
+  font-size: 10px;
+  opacity: 0.82;
+}
+
+/* ---------- Метрики ---------- */
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.metric-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+  padding: 18px 20px 16px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.metric-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.metric-card::after {
+  content: '';
+  position: absolute;
+  top: -46px;
+  right: -36px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: var(--metric-soft);
+  pointer-events: none;
+}
+
+.metric-card--indigo {
+  --metric-color: var(--primary);
+  --metric-soft: var(--primary-soft);
+}
+
+.metric-card--blue {
+  --metric-color: var(--info);
+  --metric-soft: var(--info-soft);
+}
+
+.metric-card--red {
+  --metric-color: var(--danger);
+  --metric-soft: var(--danger-soft);
+}
+
+.metric-card--green {
+  --metric-color: var(--success);
+  --metric-soft: var(--success-soft);
+}
+
+.metric-card__head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.metric-card__icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--metric-soft);
+  color: var(--metric-color);
+}
+
+.metric-card__tag {
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: var(--metric-soft);
+  color: var(--metric-color);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.metric-card__value {
+  position: relative;
+  z-index: 1;
+  color: var(--text);
+  font-size: 32px;
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.metric-card__label {
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.metric-card__hint {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 7px 0 0;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.metric-card--green .metric-card__hint svg {
+  color: var(--success);
+}
+
+/* ---------- Сетка графиков ---------- */
+
+.dashboard-charts {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.chart-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 20px 20px 14px;
+}
+
+.chart-card--workload {
+  grid-column: span 7;
+}
+
+.chart-card--status {
+  grid-column: span 5;
+}
+
+.chart-card--line {
+  grid-column: span 8;
+}
+
+.deadlines-card {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 20px;
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.card-header h3 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.card-header p {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.card-header__badge {
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.card-header__icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--text-muted);
+}
+
+.legend-inline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px 10px;
+  padding-top: 3px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.legend-inline span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.legend-inline i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+}
+
+.chart-box {
+  width: 100%;
+  height: 322px;
+  margin-top: 6px;
+}
+
+.chart-box--line {
+  height: 272px;
+}
+
+.chart-empty {
+  display: grid;
+  place-items: center;
+  height: 320px;
+  padding: 20px;
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.status-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.donut-wrap {
+  position: relative;
+  width: 100%;
+  height: 232px;
+}
+
+.donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  pointer-events: none;
+}
+
+.donut-center strong {
+  color: var(--text);
+  font-size: 25px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.donut-center span {
+  color: var(--text-muted);
+  font-size: 10.5px;
+}
+
+.status-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+  padding: 2px 6px 6px;
+}
+
+.status-legend__item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.status-legend__dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.status-legend__label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-legend__item strong {
+  color: var(--text);
+  font-size: 12.5px;
+}
+
+/* ---------- Ближайшие дедлайны ---------- */
+
+.deadlines-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 4px;
+}
+
+.deadlines-empty {
+  margin: 24px 0;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  text-align: center;
+}
+
+.deadline-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 -8px;
+  padding: 9px 8px;
+  border-radius: 12px;
+  transition: background-color 0.16s ease;
+}
+
+.deadline-item:hover {
+  background: var(--surface-2);
+}
+
+.deadline-item__dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  margin-top: 5px;
+  border-radius: 50%;
+}
+
+.deadline-item__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.deadline-item__content strong {
+  overflow: hidden;
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.deadline-item__content small {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.deadline-item__date {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+  gap: 2px;
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.deadline-item__date em {
+  max-width: 112px;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 10.5px;
+  font-style: normal;
+  font-weight: 500;
+  text-overflow: ellipsis;
+}
+
+.card-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  color: var(--primary);
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.card-link svg {
+  transition: transform 0.18s ease;
+}
+
+.card-link:hover svg {
+  transform: translateX(3px);
+}

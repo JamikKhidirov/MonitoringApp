@@ -1,0 +1,10 @@
+/* Точка входа стилей: порядок импортов важен — адаптивность идёт последней. */
+@import './styles/base.css';
+@import './styles/layout.css';
+@import './styles/ui.css';
+@import './styles/dashboard.css';
+@import './styles/employees.css';
+@import './styles/tasks.css';
+@import './styles/gantt.css';
+@import './styles/time-reports.css';
+@import './styles/responsive.css';
