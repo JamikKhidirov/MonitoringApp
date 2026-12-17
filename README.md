@@ -1,93 +1,482 @@
-# TeamPulse — информационная система мониторинга и координации деятельности сотрудников
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="TeamPulse — информационная система мониторинга и координации деятельности сотрудников" width="100%">
+</p>
 
-Веб-приложение без собственного бэкенда: одностраничное приложение на **React + TypeScript + Vite**, которое хранит все данные в браузере (`localStorage`). Интерфейс полностью на русском языке, поддерживает светлую и тёмную темы и адаптируется под компьютер, планшет и телефон.
+<p align="center">
+  <a href="#1-быстрый-старт"><kbd>🚀 Запуск</kbd></a>
+  <a href="#2-архитектура"><kbd>🏗 Архитектура</kbd></a>
+  <a href="#3-экраны-и-маршруты"><kbd>🖥 Экраны</kbd></a>
+  <a href="#4-карта-файлов"><kbd>🗂 Файлы</kbd></a>
+  <a href="#8-логика-и-формулы"><kbd>🧮 Формулы</kbd></a>
+  <a href="#11-как-чинить-и-дорабатывать"><kbd>🛠 Что где менять</kbd></a>
+  <a href="#12-запуск-startpy-и-ссылки"><kbd>💻 start.py</kbd></a>
+</p>
 
-## Возможности
+<p align="center">
+  <img alt="React" src="https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.7-3178c6?logo=typescript&logoColor=white">
+  <img alt="Vite" src="https://img.shields.io/badge/Vite-6-646cff?logo=vite&logoColor=white">
+  <img alt="localStorage" src="https://img.shields.io/badge/данные-localStorage-10b981">
+  <img alt="Python" src="https://img.shields.io/badge/запуск-Python%203.8%2B-3776ab?logo=python&logoColor=white">
+  <img alt="Без бэкенда" src="https://img.shields.io/badge/бэкенд-не%20нужен-6366f1">
+</p>
 
-### Страницы
+**TeamPulse** — веб-приложение для мониторинга и координации работы сотрудников: сотрудники, канбан-задачи, диаграмма Ганта, учёт времени, отчёты и дашборд. Всё работает **в браузере без бэкенда**, данные хранятся в `localStorage`, интерфейс на русском, есть светлая/тёмная темы и адаптив под ПК, планшет и телефон.
 
-| Страница | Что умеет |
+| Параметр | Значение |
 |---|---|
-| **Дашборд** (`/`) | Приветствие по времени суток, сводка по активным и просроченным задачам, кольцо выполнения всех задач, 4 ключевые метрики (сотрудники, задачи в процессе, просрочено, выполнено за неделю), графики: статусы задач (круговая), загрузка сотрудников (горизонтальные столбцы), выполнено задач за 7 дней (линейный), список ближайших дедлайнов. |
-| **Сотрудники** (`/employees`) | Таблица сотрудников с поиском по ФИО, должности, отделу, e-mail и телефону, фильтром по отделу, показателем загрузки и числом активных задач. Добавление, редактирование и удаление через модальные окна с подтверждением. |
-| **Задачи** (`/tasks`) | Канбан-доска из 4 колонок: «К выполнению», «В процессе», «На проверке», «Завершено». Создание, редактирование, удаление и дублирование задач. Поиск, фильтры по исполнителю, приоритету и сроку. Перетаскивание карточек между колонками (drag-and-drop). |
-| **Диаграмма Ганта** (`/gantt`) | План-график по сотрудникам: шкала дней с выходными и линией «сегодня», полосы задач с процентом выполнения, подсветка пересекающихся задач одного сотрудника и просрочек, сводная статистика, фильтры по отделу и сотруднику. |
-| **Учёт времени** (`/time`) | Журнал трудозатрат: форма списания часов (сотрудник, задача, дата, часы, комментарий), итог и среднее по журналу, фильтр по сотруднику, удаление записей, экспорт журнала в CSV. |
-| **Отчёты** (`/reports`) | Отчёт по сотрудникам за период: пресеты «Этот месяц», «30 дней», «Квартал», произвольные даты, фильтры по отделу и сотруднику, сводные показатели (задачи, выполнено, просрочено, среднее время выполнения), таблица и экспорт в CSV. |
+| Экранов | 6 (`/`, `/employees`, `/tasks`, `/gantt`, `/time`, `/reports`) |
+| Данные | `localStorage` → `monitoring-app-data-v1`, тема → `monitoring-theme` |
+| Стартовые данные | 8 сотрудников, 20 задач, 15 записей времени |
+| Стек | React 19, TypeScript 5.7, Vite 6, React Router 7, Recharts, Lucide |
+| Запуск | `python start.py` (Python 3.8+); Node.js скачивается автоматически |
+| Адрес | `http://localhost:5173` и `http://<LAN-IP>:5173` |
 
-### Дополнительные функции
+---
 
-- **Экспорт и импорт резервной копии.** В нижней части бокового меню — кнопки «Экспорт данных» и «Импорт данных». Экспорт скачивает JSON-файл `teampulse-backup-ГГГГ-ММ-ДД.json` со всеми сотрудниками, задачами и записями времени. Импорт проверяет файл и показывает подтверждение с количеством записей, после чего полностью заменяет данные.
-- **Фильтр задач по сроку:** «Все сроки», «Просроченные», «Срок сегодня», «Ближайшие 7 дней». Для «сегодня» и «ближайших 7 дней» учитываются только незавершённые задачи, для «просроченных» — задачи с истёкшим сроком и статусом не «Завершено».
-- **Дублирование задачи.** В окне редактирования задачи есть кнопка «Дублировать»: создаётся копия с названием `«<название> (копия)»`, тем же исполнителем, статусом, приоритетом, сроками, прогрессом и тегами.
-- **Экспорт журнала времени в CSV.** Кнопка «Экспорт CSV» выгружает записи с учётом выбранного фильтра по сотруднику в файл `zhurnal-vremeni-ГГГГ-ММ-ДД.csv`.
-- **Экспорт отчёта в CSV.** Кнопка «Экспорт в CSV» выгружает строки отчёта в файл `otchet-<с>-<по>.csv`.
-- **Уведомления.** Колокольчик в шапке показывает количество задач, требующих внимания: просроченные и с приближающимся сроком (в течение 3 дней). Панель закрывается по `Escape`, клику вне панели и по клику на уведомление (переход на доску задач).
-- **Темы.** Переключатель светлой/тёмной темы в шапке; выбор сохраняется в `localStorage` и применяется до загрузки React, без «мигания».
-- **Анимированный интерфейс.** Плавное появление страниц, модальных окон, уведомлений и панели уведомлений, рост столбцов диаграмм, пульсация индикаторов, переходы кнопок и карточек. При `prefers-reduced-motion: reduce` анимации отключаются.
-- **Адаптивность.** На широком экране — боковое меню с подписями; на планшете (`761–1180 px`) меню сворачивается до иконок; на телефоне (`≤ 760 px`) меню открывается кнопкой-гамбургером поверх страницы с затемнением. Канбан на узких экранах становится одноколоночным, у карточек появляется выпадающий список статуса (перетаскивание остаётся доступным на широких экранах), таблицы и диаграмма Ганта прокручиваются внутри своих контейнеров, без горизонтальной прокрутки всей страницы.
-- **Уведомления о действиях.** Всплывающие сообщения (toast) об успешном сохранении, удалении, экспорте, импорте и ошибках валидации.
+## 1. Быстрый старт
 
-### Чего в интерфейсе нет
+> Нужен только **Python 3.8+**. Node.js, зависимости и браузер скрипт подготовит сам.
 
-- Кнопки «Сбросить демо-данные» нет; функция сброса удалена из приложения. Начальные демонстрационные данные создаются только при первом запуске или если сохранённые данные отсутствуют/повреждены.
-- Подписи «Локальные данные» и версии в нижней части меню нет — там остались только действия «Экспорт данных» и «Импорт данных».
-
-## Быстрый запуск
-
-Требуется только **Python 3.8+**. Node.js и зависимости скрипт подготовит сам.
-
-### Windows
-
-Двойной клик по `start.bat` или в терминале из папки проекта:
-
-```bat
+```bash
+# Windows: двойной клик по start.bat или в терминале
 start.bat
-```
 
-`start.bat` пытается запустить `py -3 start.py`, а если его нет — `python start.py`.
+# macOS / Linux
+chmod +x start.sh && ./start.sh
 
-### macOS / Linux
-
-```bash
-chmod +x start.sh
-./start.sh
-```
-
-### Универсально (любая ОС)
-
-```bash
+# Любая ОС
 python start.py
 ```
 
-После запуска приложение доступно по адресам:
-
-- **на этом компьютере** — `http://localhost:5173`;
-- **с телефона, планшета или другого ПК в той же локальной сети** — `http://<IP-адрес-компьютера>:5173`, например `http://192.168.31.15:5173`.
-
-Остановить сервер — `Ctrl + C` в терминале.
-
-### Что делает `start.py`
-
-1. Проверяет версию Python (нужна 3.8+) и наличие `package.json` рядом со скриптом.
-2. Проверяет, свободен ли порт `5173`. Если порт уже занят, выводит адреса уже запущенного сервера и завершается с кодом `1`, ничего не запуская.
-3. Ищет в `PATH` системные `node` и `npm`. Если Node.js не найден или его мажорная версия меньше 18, ищет ранее скачанную portable-версию в папке `.tools`, а если её нет — определяет актуальную LTS-версию через `https://nodejs.org/dist/index.json`, скачивает архив под текущую ОС (Windows `win-x64`/`win-arm64`, macOS, Linux `x64`/`arm64`), распаковывает в `.tools` и использует его. Папка `.tools` исключена из Git.
-4. Если нет папки `node_modules` или файла `node_modules/vite/bin/vite.js` (либо указан флаг `--reinstall`), выполняет `npm install`.
-5. Печатает баннер с локальным и сетевым адресами и запускает `npm run dev` (`vite --host 0.0.0.0 --port 5173`), передавая серверу текущий терминал.
-6. Если не указан `--no-browser`, параллельно ждёт до 60 секунд, пока порт `5173` начнёт отвечать, и открывает `http://localhost:5173` в браузере по умолчанию.
-
-### Флаги
-
-| Команда | Назначение |
+| Флаг | Что делает |
 |---|---|
-| `python start.py` | Обычный запуск: подготовка окружения, баннер, запуск сервера и автооткрытие браузера. |
-| `python start.py --no-browser` | То же самое, но браузер автоматически не открывается — удобно для сервера, удалённого запуска или если браузер открываете вручную. |
-| `python start.py --reinstall` | Переустановить npm-зависимости (`npm install`) перед запуском. |
-| `python start.py --help` | Показать справку по флагам. |
+| `python start.py` | Проверяет окружение, ставит зависимости при необходимости, печатает адреса, запускает Vite и открывает браузер |
+| `python start.py --no-browser` | То же, но без автооткрытия браузера |
+| `python start.py --reinstall` | Переустанавливает npm-зависимости перед запуском |
+| `python start.py --help` | Показывает справку |
 
-### Как `start.py` печатает ссылки на сайт в терминале
+**Ручной запуск (если Node.js уже установлен):**
 
-После подготовки окружения скрипт выводит рамку-баннер в stdout обычным текстом:
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # tsc -b && vite build → dist/
+npm run preview  # предпросмотр сборки на :4173
+```
+
+Подробности про баннер, ссылки и troubleshooting — в [разделе 12](#12-запуск-startpy-и-ссылки).
+
+---
+
+## 2. Архитектура
+
+<p align="center">
+  <img src="docs/assets/architecture.svg" alt="Анимационная схема архитектуры TeamPulse" width="100%">
+</p>
+
+```mermaid
+flowchart LR
+  subgraph Browser["🌐 Браузер"]
+    direction TB
+    PAGES["6 экранов<br/>src/pages/*.tsx"] --> COMP["Компоненты<br/>src/components/*.tsx"]
+    COMP --> CTX["AppDataContext<br/>CRUD + export/replace"]
+    CTX --> HOOK["useLocalStorageState"]
+    HOOK --> LS[("localStorage<br/>monitoring-app-data-v1")]
+    PAGES -. "фильтры, формы" .-> UTILS["utils/<br/>date · format · metrics · backup · csv"]
+  end
+
+  PY["start.py / start.bat / start.sh"] --> NODE["Node.js 18+<br/>системный или portable в .tools"]
+  NODE --> VITE["Vite dev server<br/>0.0.0.0:5173"]
+  VITE --> Browser
+```
+
+**Поток одного действия:**
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor U as Пользователь
+  participant P as Экран (Tasks.tsx)
+  participant C as AppDataContext
+  participant H as useLocalStorageState
+  participant L as localStorage
+  U->>P: Перетащил карточку в «Завершено»
+  P->>C: moveTask(taskId, 'done')
+  C->>C: normalizeProgress → 100<br/>completedAt = сегодня
+  C->>H: setData(next)
+  H->>L: setItem('monitoring-app-data-v1', JSON)
+  Note over L,H: В других вкладках срабатывает событие storage
+  H-->>P: новый state → ререндер всех экранов
+```
+
+**Ключевые принципы:**
+
+- `App.tsx` оборачивает приложение в `BrowserRouter` → `AppDataProvider` → `ToastProvider`; маршруты рендерятся внутри `Layout` (сайдбар + шапка + `<Outlet />` + подвал).
+- Экраны не хранят копии данных: они читают `employees`, `tasks`, `timeEntries` из `useAppData()` и вызывают методы контекста.
+- Любое изменение состояния автоматически сериализуется в `localStorage`; при загрузке данные проверяются `isValidAppData` и при повреждении заменяются начальными.
+- `useLocalStorageState` слушает событие `storage` и синхронизирует состояние между вкладками одного браузера.
+- Бэкенда, сети и БД нет: всё выполняется в браузере, экспорт — через `Blob` + `<a download>`.
+
+---
+
+## 3. Экраны и маршруты
+
+| Маршрут | Файл страницы | Что на экране | Где менять |
+|---|---|---|---|
+| `/` | `src/pages/Dashboard.tsx` | Hero-панель с приветствием и кольцом выполнения, 4 метрики, 3 графика (статусы, загрузка, выполнено за 7 дней), 5 ближайших дедлайнов | расчёты — в `useMemo` внутри `Dashboard`; графики — `components/Charts.tsx`; стили — `styles/dashboard.css` |
+| `/employees` | `src/pages/Employees.tsx` | Тулбар (поиск, отдел, «Добавить сотрудника»), таблица `EmployeeTable`, модалка `EmployeeModal`, подтверждение удаления | форма и валидация — `EmployeeModal` в том же файле; строка таблицы — `components/EmployeeTable.tsx`; стили — `styles/employees.css`, `ui.css` |
+| `/tasks` | `src/pages/Tasks.tsx` | Тулбар (поиск, исполнитель, приоритет, срок, «Создать задачу»), 4 колонки канбана, карточки `TaskCard`, модалка `TaskModal` с дублированием | фильтры и drag-and-drop — `Tasks`; карточка — `components/TaskCard.tsx`; стили — `styles/tasks.css` |
+| `/gantt` | `src/pages/Gantt.tsx` | План-график: легенда, статистика, фильтры отдел/сотрудник, шкала дней, полосы задач, линия «сегодня» | `DAY_WIDTH = 44`, `MAX_GANTT_DAYS = 120` и расчёт в `useMemo`; стили — `styles/gantt.css` |
+| `/time` | `src/pages/TimeTracking.tsx` | Слева журнал трудозатрат (итог, среднее, экспорт CSV, фильтр, таблица), справа форма списания часов | форма и валидация — `handleSubmit`; экспорт — `handleExport`; стили — `styles/time-reports.css` |
+| `/reports` | `src/pages/Reports.tsx` | Фильтры периода (пресеты + даты), отдела и сотрудника, сводные карточки, таблица, экспорт CSV, состояния ошибок/пустоты | `applyPreset`, `resetFilters`, `report` в `useMemo`, `handleExport`; стили — `styles/time-reports.css` |
+| `*` | `src/App.tsx` | Редирект на `/` | `<Route path="*" element={<Navigate to="/" replace />} />` |
+
+**Что видно на каждом экране подробнее:**
+
+| Экран | Блоки и элементы | Основные CSS-классы |
+|---|---|---|
+| Дашборд | Приветствие (`Доброе утро/Добрый день/Добрый вечер`), прогресс-кольцо, 4 метрики, `CompletionChart`, `StatusChart`, `WorkloadChart`, список дедлайнов | `.hero-panel`, `.progress-ring`, `.metrics-grid`, `.metric-card`, `.chart-card`, `.deadlines-card`, `.deadline-item` |
+| Сотрудники | Поиск по ФИО/должности/e-mail/отделу, фильтр отдела, чипы «N отделов» и «Средняя загрузка», таблица с аватаром, e-mail, отделом, активными задачами, полосой загрузки, действиями | `.page-toolbar`, `.search-field`, `.employee-table`, `.workload-bar`, `.workload--high/medium/low`, `.task-count-badge` |
+| Задачи | 4 колонки: «К выполнению», «В процессе», «На проверке», «Завершено»; карточка: приоритет, прогресс, исполнитель, срок, предупреждение «Срок истёк», select статуса для планшетов/телефонов; сортировка внутри колонки: приоритет ↓, затем срок ↑ | `.page-toolbar--tasks`, `.kanban-board`, `.kanban-column`, `.kanban-column--drag-over`, `.task-card`, `.task-card--dragging`, `.task-card--overdue`, `.task-card__status-mobile` |
+| Гант | Группа на сотрудника, строки задач, шкала с месяцами/днями/выходными, полосы с процентом прогресса, красные просроченные, конфликтующие с иконкой слияния и предупреждением | `.gantt-scroll`, `.gantt-table`, `.gantt-bar`, `.gantt-bar--overdue`, `.gantt-bar--conflict`, `.gantt-today-line`, `.gantt-flag--danger`, `.gantt-flag--warning` |
+| Учёт времени | Итог `N ч`, «Среднее: N ч», «Экспорт CSV», фильтр по сотруднику, строки с сотрудником/отделом, задачей, датой, часами, комментарием, удалением; форма: сотрудник, задача, дата, часы, комментарий | `.time-layout`, `.time-table-card`, `.time-table`, `.time-form-card`, `.time-form`, `.summary-chip` |
+| Отчёты | Кнопки-пресеты «Этот месяц», «30 дней», «Квартал»; поля «Период с/по», «Отдел», «Сотрудник»; «Сбросить»; 4 сводные карточки; таблица из 6 столбцов; «Экспорт в CSV» | `.report-filters`, `.preset-button--active`, `.report-summary`, `.report-table`, `.report-pill--success/danger`, `.hide-tablet` |
+
+> [!NOTE]
+> В интерфейсе **нет** кнопки сброса демо-данных и подписи «Локальные данные»; в подвале — `TeamPulse · данные хранятся локально в браузере`. Начальные данные создаются только при первом запуске или при повреждённом/отсутствующем `localStorage`.
+
+---
+
+## 4. Карта файлов
+
+### Корень проекта
+
+| Файл | Назначение |
+|---|---|
+| `start.py` | Кроссплатформенный лаунчер: Python 3.8+, проверка порта 5173, поиск/скачивание Node.js LTS в `.tools`, `npm install`, баннер с адресами, запуск Vite, автооткрытие браузера |
+| `start.bat` | Windows-обёртка: `py -3 start.py %*`, иначе `python start.py %*`; при ошибке `pause` |
+| `start.sh` | macOS/Linux-обёртка: `python3 start.py "$@"`, иначе `python start.py "$@"` |
+| `index.html` | Точка входа Vite, `lang="ru"`, meta, заголовок, инлайн-скрипт ранней установки темы из `monitoring-theme` / `prefers-color-scheme` до загрузки React |
+| `vite.config.ts` | Плагин React; сервер `0.0.0.0:5173` и `preview` `0.0.0.0:4173`, оба `strictPort: true` |
+| `package.json` | Скрипты `dev`, `start`, `build`, `preview`; зависимости React 19, React Router 7, Recharts, Lucide; dev-зависимости Vite 6, TypeScript 5.7 |
+| `package-lock.json` | Зафиксированные версии зависимостей |
+| `tsconfig.json`, `tsconfig.app.json`, `tsconfig.node.json` | Настройки TypeScript для проекта, приложения и Node-конфига |
+| `.gitignore` | Исключает `node_modules`, `dist`, `dist-ssr`, `.vite`, `.tools`, логи, `__pycache__`, `*.pyc` и др. |
+| `README.md` | Эта документация |
+| `docs/assets/banner.svg` | Анимированный SVG-баннер для README |
+| `docs/assets/architecture.svg` | Анимированная SVG-схема архитектуры |
+
+### `src/` — верхний уровень
+
+| Файл | Назначение |
+|---|---|
+| `main.tsx` | Монтирует `<App />` в `#root`, подключает `index.css` |
+| `App.tsx` | `BrowserRouter` → `AppDataProvider` → `ToastProvider` → `Routes`; все маршруты и редирект `*` → `/` |
+| `index.css` | Импортирует CSS в строгом порядке: `base` → `layout` → `ui` → экраны → `responsive` (последним!) |
+| `constants.ts` | `STORAGE_KEY`, `APP_DATA_VERSION = 1`, `THEME_KEY`, `UPCOMING_DAYS = 3`, `MAX_WORKLOAD_POINTS = 6`, `DEPARTMENTS` (6 отделов), `TASK_STATUSES`, `TASK_STATUS_META` (подписи/цвета), `TASK_PRIORITIES`, `TASK_PRIORITY_META` (подписи/цвета/веса 1; 1.5; 2; 3), `AVATAR_COLORS` |
+| `types.ts` | Типы `Employee`, `Task`, `TimeEntry`, `AppData`, `EmployeeInput`, `TaskInput`, `TimeEntryInput`, `TaskStatus`, `TaskPriority` |
+| `vite-env.d.ts` | Ссылка на типы Vite |
+
+### `src/pages/` — экраны
+
+| Файл | Экспорт | Внутренние части |
+|---|---|---|
+| `Dashboard.tsx` | `Dashboard` | `useMemo` со всей сводкой; приветствие по часу; `Link` на `/tasks` |
+| `Employees.tsx` | `Employees` | `EmployeeModal` (форма, валидация), поиск/фильтр, `averageLoad`, подтверждение удаления с перечислением связанных задач и записей |
+| `Tasks.tsx` | `Tasks` | `PROGRESS_BOUNDS`, `progressForStatus`, `defaultProgress`, `TaskModal`, фильтры, drag-and-drop, `handleDuplicate`, `TaskCard` |
+| `Gantt.tsx` | `Gantt` | `DAY_WIDTH`, `MAX_GANTT_DAYS`, `TimelineCells`, расчёт диапазона/конфликтов/позиций полос |
+| `TimeTracking.tsx` | `TimeTracking` | Форма с автосинхронизацией выбранного сотрудника и его задач, `entries`, `totalHours`, `averageHours`, `handleExport` |
+| `Reports.tsx` | `Reports` | `Preset`, `ReportRow`, `formatAverage`, `applyPreset`, `resetFilters`, `periodError`, `handleExport` |
+
+### `src/components/` — переиспользуемый UI
+
+| Файл | Экспорты | Роль |
+|---|---|---|
+| `Layout.tsx` | `Layout` | Каркас: `Sidebar`, оверлей при открытом меню на телефоне, `Header`, `<main class="page"><Outlet /></main>`, подвал; при смене `pathname` закрывает меню и плавно скроллит вверх |
+| `Sidebar.tsx` | `Sidebar` | Логотип, `NAV_ITEMS` (6 ссылок), закрытие, «Экспорт данных» и «Импорт данных» (скрытый `input[type=file]`, лимит 5 МБ), `ConfirmDialog` импорта |
+| `Header.tsx` | `Header` | `PAGE_META` (заголовок/подзаголовок по пути), дата, кнопка темы, `Notifications`, профиль «Администратор / Руководитель» |
+| `Notifications.tsx` | `Notifications` | Колокольчик с бейджем (до `9+`), панель: группы «Просроченные» (до 4) и «Приближается срок» (до 5), закрытие по `Escape`, клику вне и по выбору; ссылки ведут на `/tasks` |
+| `Modal.tsx` | `Modal`, `ConfirmDialog` | Портал в `body`, затемнение, закрытие по `Escape`/клику по фону, блокировка скролла, размеры `sm/md/lg`; `ConfirmDialog` — опасное подтверждение |
+| `Toast.tsx` | `ToastProvider`, `useToast` | Очередь уведомлений (`success`/`error`/`info`), автоскрытие через 3,6 с, `aria-live="polite"` |
+| `TaskCard.tsx` | `TaskCard` | Карточка задачи: приоритет, меню действий, заголовок-кнопка, описание, исполнитель, срок, просрочка, прогресс-бар, select статуса для тач-устройств; `draggable` |
+| `EmployeeTable.tsx` | `EmployeeTable` | Таблица сотрудников с расчётом активных задач и загрузки, кнопками редактирования/удаления |
+| `Charts.tsx` | `WorkloadChart`, `StatusChart`, `CompletionChart` | Графики Recharts: горизонтальные столбцы загрузки, кольцевая диаграмма статусов, линейный график выполнения за 7 дней |
+| `Avatar.tsx` | `Avatar` | Круг с инициалами; цвета `xs/sm/md/lg/xl`, по умолчанию `md` |
+| `EmptyState.tsx` | `EmptyState` | Заглушка `icon + title + description + action` для пустых таблиц, колонок и ошибок |
+
+### `src/store/`, `src/hooks/`, `src/data/`
+
+| Файл | Назначение |
+|---|---|
+| `store/AppDataContext.tsx` | `AppDataProvider`, `useAppData`; методы `addEmployee`, `updateEmployee`, `deleteEmployee`, `addTask`, `updateTask`, `moveTask`, `deleteTask`, `addTimeEntry`, `deleteTimeEntry`, `exportData`, `replaceData`; `createId`, `normalizeProgress`; каскадное удаление; цвет нового сотрудника из `AVATAR_COLORS` по индексу |
+| `hooks/useLocalStorageState.ts` | `useState` + чтение/валидация/запись в `localStorage` + синхронизация по событию `storage`; при отсутствии/повреждении данных вызывает `initialValue()` и сохраняет его |
+| `hooks/useTheme.ts` | Тема `light/dark`: начальное значение из `document.documentElement.dataset.theme`, `monitoring-theme` или `prefers-color-scheme`; `toggleTheme`; запись в `localStorage` и `colorScheme` |
+| `data/mockData.ts` | `createSeedData()`: 6 отделов, 8 сотрудников (`emp-1`…`emp-8`), 20 задач (`task-1`…`task-20`), 15 записей времени; даты генерируются относительно текущего дня |
+
+### `src/utils/`
+
+| Файл | Функции | Где используется |
+|---|---|---|
+| `date.ts` | `formatISODate`, `parseISODate`, `todayISO`, `addDays`, `diffInDays`, `formatShortDate`, `formatDateWithYear`, `formatWeekdayShort`, `formatMonthShort`, `isWeekend`, `eachDay` (до 370 дней), `lastNDays`, `isTaskOverdue`, `isTaskLate`, `formatDueLabel`, `startOfMonthISO`, `endOfMonthISO`, `startOfQuarterISO`, `endOfQuarterISO`, `formatDateTime` | все экраны, `backup.ts`, `mockData.ts`, уведомления |
+| `format.ts` | `pluralize`, `formatHours`, `getInitials`, `getShortName`, `clampPercent` | таблицы, карточки, формы, графики |
+| `metrics.ts` | `getActiveTasks`, `calculateWorkload`, `findConflictingTaskIds`, `averageCompletionDays` | дашборд, сотрудники, Гант, отчёты |
+| `backup.ts` | `isValidAppData`, `buildBackup`, `downloadBackup`, `parseBackup` | `AppDataContext` (валидация при чтении), `Sidebar` (экспорт/импорт) |
+| `csv.ts` | `downloadCsv(filename, headers, rows)` | `TimeTracking`, `Reports` |
+
+### `src/styles/` — стили
+
+| Файл | За что отвечает |
+|---|---|
+| `base.css` | CSS-переменные светлой и тёмной тем (`:root`, `[data-theme]`), reset, фон, скроллбары, фокус, `prefers-reduced-motion`, `@keyframes` |
+| `layout.css` | Каркас: `.sidebar` (264 px), `.app-main` (`margin-left: 264px`), `.page`, `.app-footer`, `.app-header`, `.profile`, `.notification-*`, уведомления, тосты |
+| `ui.css` | Общие компоненты: кнопки (`.button--primary/secondary/danger/sm/...`), поля (`.field`, `.search-field`, `.select-control`), таблицы (`.table-card`, `.data-table`, `.table-scroll`), бейджи, фильтры, чипы, прогресс-бары, модалки, формы, пустые состояния |
+| `dashboard.css` | Hero-панель, метрики, сетка графиков, дедлайны |
+| `employees.css` | Специфика таблицы сотрудников и загрузки |
+| `tasks.css` | Канбан-доска, колонки, карточки, drag-состояния, select статуса |
+| `gantt.css` | Диаграмма Ганта: таблица, шкала, полосы, конфликты, просрочки, линия «сегодня», легенда |
+| `time-reports.css` | Раскладка учёта времени и отчётов, таблицы, пресеты, сводные карточки |
+| `responsive.css` | Все медиазапросы; подключается последним, чтобы перекрывать базовые стили |
+
+---
+
+## 5. Данные и хранилище
+
+### Модель данных (`src/types.ts`)
+
+```ts
+type TaskStatus = 'todo' | 'in_progress' | 'review' | 'done'
+type TaskPriority = 'low' | 'medium' | 'high' | 'critical'
+
+interface Employee {
+  id: string; fullName: string; position: string; department: string
+  email: string; phone: string; color: string; createdAt: string
+}
+
+interface Task {
+  id: string; title: string; description: string; assigneeId: string
+  status: TaskStatus; priority: TaskPriority
+  startDate: string   // YYYY-MM-DD
+  dueDate: string     // YYYY-MM-DD
+  progress: number    // 0–100
+  createdAt: string
+  completedAt?: string // только у завершённых
+  tags: string[]
+}
+
+interface TimeEntry {
+  id: string; employeeId: string; taskId: string
+  date: string; hours: number; comment: string; createdAt: string
+}
+
+interface AppData {
+  version: number        // APP_DATA_VERSION = 1
+  employees: Employee[]
+  tasks: Task[]
+  timeEntries: TimeEntry[]
+  seededAt: string       // при валидации может отсутствовать
+}
+```
+
+### Ключи и правила
+
+| Ключ | Содержимое | Когда пишется |
+|---|---|---|
+| `monitoring-app-data-v1` | JSON объекта `AppData` | при каждом изменении состояния и при первичном заполнении |
+| `monitoring-theme` | `'light'` или `'dark'` | при переключении темы (также читается инлайн-скриптом в `index.html`) |
+
+- **Версия:** `APP_DATA_VERSION = 1` в `constants.ts`; при несовпадении версии `isValidAppData` возвращает `false` → данные заменяются начальными. При изменении структуры увеличьте версию и при необходимости миграцию не забудьте.
+- **Валидация (`isValidAppData`):** проверяет типы всех полей, диапазон `progress` 0–100, `hours > 0`, допустимые статусы/приоритеты, уникальность `id` в каждой коллекции, существование исполнителя у задачи и существование сотрудника и задачи у записи времени.
+- **Создание ID:** `createId(prefix)` использует `crypto.randomUUID()` с fallback `prefix-<timestamp>-<random>`.
+- **Каскады:** удаление сотрудника удаляет его задачи и записи времени; удаление задачи удаляет её записи времени. Подтверждения показывают количество связанных записей.
+- **Цвет нового сотрудника:** выбирается из `AVATAR_COLORS` по количеству уже существующих сотрудников.
+- **Стартовые данные:** `createSeedData()` вызывается только если в `localStorage` нет валидной записи. Чтобы вернуться к ним вручную, удалите ключ `monitoring-app-data-v1` в DevTools → Application → Local Storage и перезагрузите страницу (сначала сделайте экспорт, если данные нужны).
+
+### Резервная копия
+
+```json
+{
+  "app": "teampulse",
+  "version": 1,
+  "exportedAt": "2026-12-17T13:00:00.000Z",
+  "data": { "version": 1, "employees": [], "tasks": [], "timeEntries": [], "seededAt": "…" }
+}
+```
+
+- Экспорт: `downloadBackup` → `teampulse-backup-YYYY-MM-DD.json`, форматированный JSON, `Blob` + ссылка; тост `Резервная копия сохранена: <имя>`.
+- Импорт: кнопка вызывает скрытый `input[type=file]` (`accept=".json,application/json"`), лимит **5 МБ**. `parseBackup` принимает обёртку `{ app: 'teampulse', version: 1, data }` или «сырой» `AppData` (после `isValidAppData`).
+- Ошибки импорта показываются тостом, данные не меняются. Успех — `ConfirmDialog` «Импортировать резервную копию?» с количеством записей в файле и предупреждением о замене; после подтверждения `replaceData(next)` и тост `Данные восстановлены из резервной копии`.
+
+<details>
+<summary><b>Тексты ошибок импорта (backup.ts)</b></summary>
+
+| Ситуация | Сообщение |
+|---|---|
+| Не JSON | `Не удалось прочитать файл: это не корректный JSON.` |
+| Обёртка с другой версией | `Версия резервной копии не поддерживается (ожидается v1).` |
+| Структура/ссылки не прошли проверку | `Файл повреждён или создан в другой версии приложения. Проверьте структуру данных.` |
+| Не обёртка и не валидный `AppData` | `Файл не похож на резервную копию TeamPulse. Выберите JSON, сохранённый кнопкой «Экспорт данных».` |
+| Файл > 5 МБ | `Файл больше 5 МБ — это не похоже на резервную копию TeamPulse` |
+
+</details>
+
+---
+
+## 6. Компоненты: кто за что отвечает
+
+| Компонент | Где используется | Ключевое поведение |
+|---|---|---|
+| `Layout` | `App.tsx` | `sidebarOpen` локально; клик по оверлею/ссылке закрывает меню; `window.scrollTo({ top: 0, behavior: 'smooth' })` при смене маршрута |
+| `Sidebar` | `Layout` | `NAV_ITEMS`: `/` (Дашборд, `end: true`), `/employees`, `/tasks`, `/gantt`, `/time`, `/reports`. В футере только экспорт/импорт; `handleExport` → `downloadBackup(exportData())`; импорт читает `file.text()`, валидирует и кладёт в `pendingImport`; `MAX_BACKUP_SIZE = 5 * 1024 * 1024` |
+| `Header` | `Layout` | Мета страницы по `pathname`; кнопка меню видна только на мобильных; дата `Intl.DateTimeFormat('ru-RU')`; переключатель темы; профиль-заглушка |
+| `Notifications` | `Header` | `overdue`: активные с `dueDate < today`; `upcoming`: активные с `today ≤ dueDate ≤ today + UPCOMING_DAYS`. Слушает `mousedown` вне `rootRef` и `keydown Escape` |
+| `Modal` | формы, импорт, подтверждения | `createPortal(..., document.body)`; закрытие по `Escape` и `mousedown` на `.modal-backdrop`; сохраняет/восстанавливает `document.body.style.overflow` |
+| `ConfirmDialog` | удаление сотрудника/задачи/записи, импорт | Кнопки «Отмена» и «Удалить» (или `confirmLabel`), красная `.button--danger`; вызывает `onConfirm()` и `onClose()` |
+| `Toast` | `App` | `notify(message, type = 'success')`; тост живёт 3600 мс; контейнер `.toast-stack` |
+| `TaskCard` | `Tasks` | `draggable`; `onDragStart` кладёт `task.id` в `dataTransfer`; `onDragEnd` очищает состояние; select статуса отображается при `max-width: 1024px` или `hover: none` |
+| `EmployeeTable` | `Employees` | Активные задачи = не `done`; загрузка через `calculateWorkload`; порог классов: ≥ 85 `workload--high`, ≥ 65 `workload--medium`, иначе `workload--low` |
+| `Charts` | `Dashboard` | `WorkloadChart`: 0–100 %, цвета ≥ 85 `#ef4444`, ≥ 65 `#f59e0b`, иначе `#6366f1`; `StatusChart` — пончик по статусам; `CompletionChart` — линия за 7 дней |
+| `Avatar` | везде | Инициалы через `getInitials` (первые 2 слова); размеры `xs`, `sm`, `md`, `lg`, `xl` |
+| `EmptyState` | таблицы, колонки, отчёты, формы | `icon`, `title`, `description`, `action` |
+
+---
+
+## 7. Стили, темы, адаптивность, анимации
+
+### Темы
+
+- Токены: `base.css` → `:root, :root[data-theme='light']` и `:root[data-theme='dark']` (фоны, поверхности, текст, границы, `primary`, `success`, `warning`, `danger`, `info`, `hero-gradient`, тени, `chart-grid`, `ring`).
+- Стартовая тема применяется инлайн-скриптом в `index.html` до первой отрисовки: `localStorage['monitoring-theme']` → `prefers-color-scheme` → `light`.
+- `useTheme` синхронизирует `dataset.theme`, `style.colorScheme` и `localStorage`. Кнопка в `Header` меняет иконку `Moon/Sun` и `aria-label`.
+
+### Адаптивность (`src/styles/responsive.css`)
+
+| Диапазон / условие | Что происходит |
+|---|---|
+| `> 1180 px` | Десктоп: сайдбар 264 px с подписями, 4 колонки метрик, 4 колонки канбана, фильтры отчёта в одну строку |
+| `761–1180 px` | Планшет: сайдбар 84 px только с иконками, контент сдвигается на 84 px; часть сеток перестраивается |
+| `≤ 1280 px` | Канбан в 2 колонки; у колонок ограничена высота |
+| `≤ 1320 px` | Учёт времени в одну колонку, форма поднимается над журналом (`order: -1`) |
+| `≤ 1040 px` | Фильтры отчёта в 2 колонки |
+| `≤ 1024 px` | Скрываются столбцы `.hide-tablet` (например, «Отдел» в отчёте); показывается select статуса на карточках |
+| `≤ 980 px` | Метрики в 2 колонки |
+| `≤ 900 px` | Скрывается дата в шапке; сводка отчёта в 2 колонки |
+| `≤ 760 px` | Мобильный режим: сайдбар 264 px выезжает слева (`translateX(-105%)` → `0` по `.sidebar--open`), появляется оверлей и кнопка закрытия; канбан в 1 колонку; страницы без горизонтальной прокрутки |
+| `≤ 600 px` | Фильтры отчёта в 1 колонку |
+| `≤ 560 px` | Метрики и сводка отчёта в 1 колонку, поля формы времени в столбик |
+| `≤ 400 px` | Дополнительные мелкие правки отступов/шрифтов |
+| `(hover: none)` | Select статуса на карточках виден независимо от ширины |
+
+### Анимации
+
+| Где | Что |
+|---|---|
+| `base.css` | `@keyframes fadeIn`, `modalIn`, `popIn`, `toastIn`, `pageIn`, `barGrow`, `pulseDot`; при `prefers-reduced-motion: reduce` все анимации и переходы отключаются |
+| `layout.css` | `.page` — `pageIn` (появление страницы); `.sidebar` — плавные `width/transform`; `.modal-backdrop`/`.modal` — `fadeIn`/`modalIn`; `.toast` — `toastIn`; `.notifications` панель — `popIn` |
+| Контент | Прогресс-бары и полосы Ганта растут через `barGrow`/`transition`; интерактивные элементы имеют hover/active-переходы |
+| README | Анимированные SVG в `docs/assets/banner.svg` и `docs/assets/architecture.svg` (пульсация, бегущие пунктиры и точки, растущие столбцы); Mermaid-диаграммы в этом файле |
+
+---
+
+## 8. Логика и формулы
+
+| Что | Формула / правило | Файл |
+|---|---|---|
+| Просроченная задача | `status !== 'done' && dueDate < todayISO()` | `utils/date.ts` |
+| Просрочка в отчёте (`isTaskLate`) | завершённые: `completedAt > dueDate`; незавершённые: `dueDate < today` | `utils/date.ts` |
+| Активные задачи | `assigneeId === employeeId && status !== 'done'` | `utils/metrics.ts` |
+| Загрузка сотрудника | `clampPercent(Σ весов активных задач / 6 * 100)`; веса: low 1, medium 1.5, high 2, critical 3 | `utils/metrics.ts` |
+| Прогресс выполнения (дашборд) | `tasks.length ? Math.round(done / total * 100) : 0` | `pages/Dashboard.tsx` |
+| Выполнено за неделю | `done` и `completedAt` в `[today − 6 дней; today]` | `pages/Dashboard.tsx` |
+| Ближайшие дедлайны | активные с `dueDate >= today`, сортировка по сроку, первые 5 | `pages/Dashboard.tsx` |
+| Уведомления | активные с `dueDate < today`; активные с `today ≤ dueDate ≤ today + 3` | `components/Notifications.tsx` |
+| Прогресс по статусу | `todo` 0–20; `in_progress` 25–80; `review` 75–95; `done` = 100; значение округляется и ограничивается диапазоном | `store/AppDataContext.tsx`, `pages/Tasks.tsx` |
+| Прогресс по умолчанию | `todo` 0, `in_progress` 25, `review` 75, `done` 100 | `pages/Tasks.tsx` |
+| Завершение задачи | при статусе `done` ставится `completedAt = сегодня` (если ещё не было); при выходе из `done` поле очищается | `store/AppDataContext.tsx` |
+| Сортировка в колонке | приоритет по весу ↓, затем `dueDate` ↑ | `pages/Tasks.tsx` |
+| Пересечение задач (Гант) | один сотрудник и `start1 <= due2 && start2 <= due1`; обе задачи в `conflicts` | `utils/metrics.ts` |
+| Диапазон Ганта | `min(startDate) − 2 дня` … `max(dueDate) + 2 дня`; не более 120 дней; ширина дня 44 px | `pages/Gantt.tsx` |
+| Период в отчёте | задачи сотрудника с `from <= dueDate <= to`; при `from > to` или пустых датах — ошибка | `pages/Reports.tsx` |
+| Среднее время выполнения | по завершённым задачам: среднее `max(0, round((completedAt − startDate) / день))`, округление до 1 знака; если завершённых нет — `null` → `—` | `utils/metrics.ts`, `pages/Reports.tsx` |
+| Пресеты отчёта | «Этот месяц»: начало–конец месяца; «30 дней»: `today − 29 … today`; «Квартал»: начало–конец квартала | `pages/Reports.tsx` |
+| Учёт времени | `0 < часы ≤ 24`, дата ≤ сегодня, часы округляются до десятых: `Math.round(h * 10) / 10`; итог и среднее — по отфильтрованным записям | `pages/TimeTracking.tsx` |
+| Сортировка журнала | `date` ↓, затем `createdAt` ↓ | `pages/TimeTracking.tsx` |
+| Цвета загрузки | ≥ 85 % — красный, ≥ 65 % — янтарный, иначе индиго (в таблице — классы `workload--high/medium/low`) | `Charts.tsx`, `EmployeeTable.tsx` |
+
+---
+
+## 9. Валидация и ошибки
+
+| Где | Правила | Сообщения |
+|---|---|---|
+| `EmployeeModal` (`Employees.tsx`, `noValidate`) | ФИО после `trim` и схлопывания пробелов ≥ 3 символов; должность не пустая; e-mail по `/^[^\s@]+@[^\s@]+\.[^\s@]+$/` и в нижнем регистре; телефон необязателен | `Укажите ФИО сотрудника (минимум 3 символа).` · `Укажите должность сотрудника.` · `Введите корректный e-mail, например name@company.ru.` |
+| `TaskModal` (`Tasks.tsx`, `noValidate`) | Название после `trim` ≥ 3 символов; исполнитель выбран; даты начала и срока заполнены; срок ≥ даты начала; прогресс в диапазоне статуса | `Название задачи должно содержать минимум 3 символа.` · `Выберите исполнителя. Если сотрудников ещё нет, сначала добавьте их.` · `Укажите дату начала и плановый срок выполнения.` · `Срок выполнения не может быть раньше даты начала.` |
+| `TimeTracking` (`noValidate`) | Есть сотрудник и задача; дата заполнена и не в будущем; часы — конечное число `> 0` и `≤ 24` | `Сначала выберите сотрудника.` · `У выбранного сотрудника нет задач. Назначьте ему задачу на доске.` · `Укажите дату выполнения работ.` · `Нельзя списать часы на будущую дату.` · `Количество часов должно быть больше нуля.` · `За одну запись можно списать не более 24 часов.` |
+| `Reports` | `!from || !to || from > to` → `periodError`; экспорт и сводка скрыты, таблица заменена `EmptyState` | `Дата начала периода не может быть позже даты окончания.` + кнопка «Выбрать текущий месяц» |
+| Импорт резервной копии | см. раздел 5 | тосты об ошибках, данные не меняются |
+| Пустые состояния | нет сотрудников/задач/записей/подходящих фильтров | `EmptyState` с кнопкой сброса фильтров или перехода к созданию |
+
+Все ошибки форм выводятся в `<p class="form-error" role="alert">`; поля с ошибкой не теряют введённые значения, модалка остаётся открытой.
+
+---
+
+## 10. Экспорт, импорт, CSV
+
+| Действие | Где кнопка | Функция | Файл |
+|---|---|---|---|
+| Экспорт всей базы | Сайдбар → «Экспорт данных» | `downloadBackup(exportData())` | `utils/backup.ts` |
+| Импорт базы | Сайдбар → «Импорт данных» | `parseBackup` → подтверждение → `replaceData` | `utils/backup.ts`, `Sidebar.tsx` |
+| Экспорт журнала времени | «Учёт времени» → «Экспорт CSV» | `downloadCsv('zhurnal-vremeni-YYYY-MM-DD.csv', …)` | `TimeTracking.tsx` |
+| Экспорт отчёта | «Отчёты» → «Экспорт в CSV» (неактивна при ошибке периода или пустой таблице) | `downloadCsv('otchet-<from>-<to>.csv', …)` | `Reports.tsx` |
+
+**Формат CSV (`utils/csv.ts`):** UTF-8 с BOM (`\uFEFF`), разделитель `;`, строки через `CRLF`, значения с `;`, `"`, `\n`, `\r` оборачиваются в кавычки, внутренние кавычки удваиваются. Дробные числа — с запятой (Excel RU).
+
+| CSV | Колонки |
+|---|---|
+| Журнал времени | `Сотрудник; Отдел; Задача; Дата; Часы; Комментарий` — экспортируются текущие отфильтрованные записи; часы в формате `2,5`; если сотрудник/задача не найдены — `Сотрудник удалён` / `Задача удалена` |
+| Отчёт | `Сотрудник; Должность; Отдел; Задач всего; Выполнено; Просрочено; Среднее время выполнения (дней)` — `—` вместо среднего, если завершённых задач нет |
+
+---
+
+## 11. Как чинить и дорабатывать
+
+| Задача | Где менять |
+|---|---|
+| Поменять заголовок/подзаголовок экрана | `src/components/Header.tsx` → `PAGE_META` |
+| Добавить/переименовать пункт меню | `src/components/Sidebar.tsx` → `NAV_ITEMS` (не забудьте `end: true` для `/`) |
+| Поменять текст подвала | `src/components/Layout.tsx` → `<footer className="app-footer">` |
+| Изменить стартовые данные | `src/data/mockData.ts` → `createSeedData()` |
+| Изменить формулу загрузки/пересечений/среднего | `src/utils/metrics.ts` |
+| Изменить правило просрочки/формат дат | `src/utils/date.ts` |
+| Изменить расчёты дашборда | `src/pages/Dashboard.tsx` (блок `dashboard = useMemo(...)`) |
+| Изменить отчёт/пресеты/фильтры | `src/pages/Reports.tsx` (`report`, `applyPreset`, `resetFilters`, `handleExport`) |
+| Изменить колонки/фильтры задач, drag-and-drop | `src/pages/Tasks.tsx`; карточка — `src/components/TaskCard.tsx` |
+| Изменить диаграмму Ганта | `src/pages/Gantt.tsx` (`DAY_WIDTH`, `MAX_GANTT_DAYS`, `useMemo`), `src/styles/gantt.css` |
+| Изменить цвета/токены темы | `src/styles/base.css` (`:root`, `[data-theme='dark']`); цвета графиков — `Charts.tsx`, `constants.ts` |
+| Добавить поле в задачу/сотрудника/запись | `types.ts` → форма и валидация на экране → отображение → `handleDuplicate` (для задачи) → `mockData.ts` при необходимости → `isValidAppData` в `backup.ts` → при несовместимости поднять `APP_DATA_VERSION` |
+| Добавить новую страницу | создать `src/pages/NewPage.tsx` → маршрут в `App.tsx` → пункт в `Sidebar.tsx` → мета в `Header.tsx` → стили (импорт в `index.css`, медиа — в `responsive.css`) |
+| Изменить адаптив/меню | `src/styles/layout.css` (база), `src/styles/responsive.css` (брейкпоинты), `Layout.tsx` (оверлей), `Sidebar.tsx` |
+| Добавить экспорт CSV | использовать `downloadCsv` из `src/utils/csv.ts` |
+| Понять, почему не сохраняются данные | `src/hooks/useLocalStorageState.ts`, `src/store/AppDataContext.tsx`, `isValidAppData` в `src/utils/backup.ts`; проверьте ключ `monitoring-app-data-v1` в DevTools |
+| Почему задача не перетаскивается | проверьте `draggable` и обработчики в `TaskCard.tsx` → `handleDragStart/Over`/`Drop` в `Tasks.tsx` → `moveTask` в `AppDataContext.tsx` → `normalizeProgress` |
+| Почему не открывается с другого устройства | `vite.config.ts` (`host: '0.0.0.0'`, `port: 5173`), брандмауэр, IP в баннере `start.py` |
+
+**Порядок импорта CSS важен:** `src/index.css` подключает `responsive.css` последним; новые базовые стили добавляйте до него, иначе медиазапросы могут не перекрыть их.
+
+---
+
+## 12. Запуск: `start.py` и ссылки
+
+### Что делает скрипт
+
+1. Проверяет Python 3.8+ и наличие `package.json` рядом со скриптом.
+2. Проверяет, свободен ли порт `5173`; если занят — печатает адреса уже запущенного приложения и выходит с кодом `1`.
+3. Ищет системные `node` и `npm` (нужна мажорная версия ≥ 18). Если Node.js нет или он старее — ищет portable-версию в `.tools/node-*`, а если её нет, узнаёт актуальную LTS-версию на `https://nodejs.org/dist/index.json`, скачивает архив под ОС (`win-x64`, `win-arm64`, macOS, Linux x64/arm64), распаковывает в `.tools` и добавляет его `bin` в начало `PATH`. Имя папки portable-версии в текущей сборке — `node-v26.15.0-win-x64`.
+4. Если нет `node_modules/vite/bin/vite.js` или передан `--reinstall` — выполняет `npm install`.
+5. Печатает баннер и запускает `npm run dev` (`vite --host 0.0.0.0`), не забирая терминал — вывод Vite идёт следом.
+6. Если не передан `--no-browser`, фоновый поток до 60 секунд проверяет порт `5173` и при готовности открывает `http://localhost:5173` в браузере по умолчанию.
+
+### Баннер и кликабельные ссылки
 
 ```text
 ================================================================
@@ -106,223 +495,48 @@ python start.py
 ================================================================
 ```
 
-- Это именно **печать текста** (`print`), а не HTML и не ссылки в браузере. В большинстве современных терминалов (Windows Terminal, PowerShell 7, VS Code, macOS Terminal, GNOME Terminal) распознаются адреса `http://…` и подсвечиваются как кликабельные: обычно достаточно клика с зажатым `Ctrl` (в некоторых терминалах — `Cmd` или обычный клик). Раскладка и поддержка зависят от терминала; если ссылка не кликабельна, её можно выделить мышью и вставить в браузер вручную.
-- `http://localhost:5173` — адрес для этого же компьютера. Он открывается всегда, даже без сети.
-- `http://<LAN-IP>:5173` — адрес для других устройств. IP определяется без отправки пакетов: сокет «подключается» к `8.8.8.8:80`, чтобы узнать исходящий интерфейс; при неудаче используется IP из имени хоста. Если IP определить не удалось, вместо ссылки выводится подсказка определить его командой `ipconfig` / `ifconfig`.
-- Сразу после баннера начинается вывод Vite (`npm run dev`), где Vite дополнительно печатает свои строки `Local` и `Network` — это уже вывод самого сервера, а не `start.py`.
-- Автооткрытие браузера использует `http://localhost:5173` после того, как порт начнёт отвечать; на сетевой адрес браузер не открывается.
-- Скрипт принудительно переключает stdout/stderr на UTF-8 (`reconfigure`), поэтому русский текст в перенаправленном выводе тоже корректен.
+- Это **обычный текст, напечатанный через `print`**, а не HTML-ссылки. Терминал сам распознаёт `http://…`: в Windows Terminal, PowerShell 7, VS Code, терминалах macOS/Linux обычно работает `Ctrl + клик` (иногда `Cmd + клик` или обычный клик). Если терминал не поддерживает — выделите адрес и вставьте в браузер.
+- `http://localhost:5173` — для этого компьютера; `http://<LAN-IP>:5173` — для других устройств в той же сети. IP определяется через UDP-сокет к `8.8.8.8:80` без отправки данных, fallback — IP из имени хоста; если не определился, выводится подсказка про `ipconfig` / `ifconfig`.
+- Сразу после баннера идёт вывод самого Vite (`Local`, `Network`) — это уже не текст `start.py`.
+- Автооткрытие браузера всегда использует `http://localhost:5173`.
+- Скрипт переключает stdout/stderr на UTF-8 (`reconfigure`), поэтому русский текст корректен и в перенаправленном выводе.
 
-### Если что-то не запускается
+### Если не работает
 
-- **Порт 5173 занят.** Скрипт напечатает `Порт 5173 уже занят...` и список адресов. Если приложение уже открывается — просто пользуйтесь им; иначе закройте процесс на порте 5173 (`npx kill-port 5173` или диспетчер задач / `lsof -i :5173`) и повторите запуск. `vite.config.ts` использует `strictPort: true`, поэтому Vite не станет молча менять порт.
-- **Сайт не открывается с другого устройства.** Убедитесь, что устройства в одной сети, и разрешите Node.js в брандмауэре Windows для частной сети либо добавьте правило для входящего TCP-порта 5173.
-- **Нет доступа в интернет при первом запуске.** Для скачивания portable Node.js и `npm install` интернет нужен. Альтернатива — заранее установить Node.js 20 LTS и выполнить `npm install` вручную.
-- **Повреждённый portable Node.js.** Удалите папку `.tools` и запустите `start.py` снова.
-- **Устаревший Python.** Нужен Python 3.8 или новее.
+| Проблема | Решение |
+|---|---|
+| `Порт 5173 уже занят` | Если сайт уже открыт — пользуйтесь; иначе закройте процесс на порте 5173 (`npx kill-port 5173`, диспетчер задач или `lsof -i :5173`) |
+| С телефона не открывается | Одна Wi-Fi/локальная сеть; разрешить Node.js в брандмауэре Windows (частная сеть) или входящий TCP 5173 |
+| Нет интернета при первом запуске | Portable Node.js и `npm install` требуют сеть; альтернатива — установить Node.js 20 LTS и выполнить `npm install` вручную |
+| Сломан portable Node.js | Удалить `.tools` и запустить `start.py` снова |
+| Старый Python | Установить Python 3.8+ |
+| `npm install` упал | Проверить сеть, удалить `node_modules`, повторить или `python start.py --reinstall` |
 
-### Ручной запуск без `start.py`
+---
 
-Если Node.js уже установлен:
+## 13. Проверка и тесты
 
-```bash
-npm install
-npm run dev      # http://localhost:5173
-npm run build    # проверка типов и production-сборка в dist/
-npm run preview  # предпросмотр сборки на http://localhost:4173
-```
+**Сборка:** `npm run build` проходит без ошибок (`tsc -b` + `vite build`). Ожидаемое предупреждение Vite — основной JS-чанк больше 500 КБ; это не ошибка.
 
-## Хранение данных и резервные копии
+| Блок | Что проверено |
+|---|---|
+| Сотрудники | Поиск, фильтр отдела, пустые состояния; добавление, валидация, редактирование, сохранение после перезагрузки; удаление с каскадом задач и записей времени |
+| Задачи | Фильтр по сроку (просроченные / сегодня / 7 дней / все); валидация названия и срока; создание в выбранном статусе с нормализацией прогресса; дублирование `«… (копия)»`; drag-and-drop (`status → todo`, прогресс 25 → 20, очистка drag-классов, тост); смена статуса через select (`done` → `progress = 100`, `completedAt`, возврат в `review` → 95 и просрочка); редактирование и удаление с каскадом |
+| Учёт времени | Валидация 0 ч, > 24 ч, будущей даты; добавление 2,5 ч, пересчёт итога/среднего, первая строка; фильтр по сотруднику; удаление; CSV (BOM, `;`, 3 строки, экранирование `;` и кавычек) |
+| Гант | 8 групп / 22 полосы на тестовых данных; конфликты, просрочки, легенда, статистика, линия «сегодня»; фильтры отдела/сотрудника и сброс сотрудника при смене отдела |
+| Отчёты | Значения по умолчанию и пресеты; фильтры отдел/сотрудник; скрытие «Отдела» на планшете; некорректный период (ошибка, нет сводки, экспорт отключён, кнопка исправления); CSV (BOM, `;`, 9 строк) |
+| Уведомления и тема | Бейдж 6 (1 просрочка + 5 приближающихся), группы и элементы, закрытие по `Escape` и клику вне, переход на `/tasks`; тема сохраняется в `monitoring-theme` после перезагрузки |
+| Резервные копии | Экспорт `teampulse-backup-ГГГГ-ММ-ДД.json` (8 сотрудников, 22 задачи, 15 записей в тесте); отклонение не-JSON, чужой версии и битой ссылки без изменения данных; импорт валидной изменённой копии с подтверждением и заменой |
+| Адаптивность (headless Chrome CDP) | Мобильный `390×844`: нет переполнения по X на всех 6 экранах, метрики/фильтры в 1 колонку, бургер открывает меню (`left = 0`, ширина 280 px), оверлей и закрытие работают, в футере только экспорт/импорт; десктоп `1440×900`: сайдбар 264 px, 4 метрики, 4 колонки канбана, тулбар в одну строку, 6 столбцов отчёта |
+| Лаунчер | `--help`; занятый порт (адреса + код 1); полный запуск без системного Node.js: скачивание portable LTS в `.tools`, баннер с localhost и LAN-адресом, HTTP 200 |
 
-- Все данные лежат в `localStorage` под ключом `monitoring-app-data-v1`; тема — под ключом `monitoring-theme`.
-- Структура корневого объекта:
+---
 
-```ts
-interface AppData {
-  version: number                 // сейчас 1
-  employees: Employee[]
-  tasks: Task[]
-  timeEntries: TimeEntry[]
-  seededAt?: string
-}
-```
+## 14. Ограничения
 
-- **Сотрудник:** `id`, ФИО, должность, отдел (из фиксированного списка: Проектный офис, Разработка, Дизайн, Тестирование, Аналитика, HR), e-mail, телефон, цвет аватара, дата создания.
-- **Задача:** `id`, название, описание, исполнитель (`assigneeId`), статус (`todo | in_progress | review | done`), приоритет (`low | medium | high | critical`), даты начала и срока (`YYYY-MM-DD`), прогресс `0–100`, дата создания, дата завершения (только у выполненных), теги. Примечание: в текущем интерфейсе поле «теги» не редактируется, но сохраняется и копируется.
-- **Запись времени:** `id`, сотрудник, задача, дата, часы (больше 0 и не больше 24), комментарий, момент создания.
-- Все изменения (добавление, редактирование, удаление, перетаскивание, смена статуса) сразу сохраняются в `localStorage`.
-- **Связанное удаление:** при удалении сотрудника удаляются все его задачи и записи времени; при удалении задачи удаляются связанные с ней записи времени. Перед удалением показывается подтверждение с перечислением последствий.
-- **Начальные данные:** 8 сотрудников, 20 задач и 15 записей времени создаются один раз, если в `localStorage` нет валидных данных. Демо-сброса в интерфейсе нет.
-- **Валидация при загрузке:** данные из `localStorage` проверяются на версию, типы полей, диапазоны, уникальность `id` и целостность ссылок (задача ссылается на существующего сотрудника, запись времени — на существующих сотрудника и задачу). При несоответствии подставляются начальные данные.
-
-### Формат резервной копии
-
-```json
-{
-  "app": "teampulse",
-  "version": 1,
-  "exportedAt": "2026-12-17T13:00:00.000Z",
-  "data": {
-    "version": 1,
-    "employees": [],
-    "tasks": [],
-    "timeEntries": []
-  }
-}
-```
-
-Импорт (`src/utils/backup.ts`):
-
-- принимает только `.json` до 5 МБ;
-- проверяет, что это корректный JSON, версия поддерживается, структура и ссылки валидны;
-- понимает как формат с обёрткой `{ app, version, data }`, так и «сырой» объект `AppData` (после проверки);
-- при ошибке показывает toast с понятной причиной и не меняет текущие данные;
-- при успехе показывает подтверждение с количеством записей в файле и предупреждением о полной замене; после подтверждения данные заменяются, а файл больше не нужен — повторный выбор того же файла возможен.
-
-### CSV
-
-Файлы CSV формируются в UTF-8 с BOM (`\uFEFF`), разделитель — `;`, перевод строки `CRLF`, значения с `;`, кавычками и переносами экранируются двойными кавычками. Такой формат корректно открывается в Excel с русской локалью. Дробные значения часов и дней записываются с десятичной запятой.
-
-- Журнал времени: `Сотрудник; Отдел; Задача; Дата; Часы; Комментарий`, имя файла `zhurnal-vremeni-ГГГГ-ММ-ДД.csv`.
-- Отчёт: `Сотрудник; Должность; Отдел; Задач всего; Выполнено; Просрочено; Среднее время выполнения (дней)`, имя файла `otchet-<from>-<to>.csv`.
-
-## Бизнес-логика и формулы
-
-- **Просроченная задача:** статус не `done` и срок (`dueDate`) меньше сегодняшней даты.
-- **Задача выполнена с опозданием (для отчёта):** для завершённых — `completedAt > dueDate`; для незавершённых — срок уже прошёл.
-- **Загрузка сотрудника:** сумма весов приоритетов его активных (незавершённых) задач делится на 6 и переводится в проценты с ограничением `0–100 %`. Веса: низкий — 1, средний — 1,5, высокий — 2, критический — 3.
-- **Процент выполнения на дашборде:** доля завершённых задач от общего числа, округлённая до целого.
-- **Выполнено за неделю:** завершённые задачи с `completedAt` в пределах сегодня и предыдущих 6 дней.
-- **Уведомления:** просроченные активные задачи плюс активные задачи со сроком от сегодня до сегодня + 3 дня. В панели они разделены на группы «Просроченные» и «Приближается срок» с подписью «Просрочено на N дн.», «Срок сегодня», «Срок завтра», «Осталось N дн.».
-- **При смене статуса задачи:**
-  - при переходе в «Завершено» прогресс становится `100`, заполняется `completedAt` сегодняшней датой; при выходе из «Завершено» `completedAt` очищается, прогресс ограничивается диапазоном нового статуса;
-  - диапазоны прогресса: «К выполнению» `0–20`, «В процессе» `25–80`, «На проверке» `75–95`, «Завершено» ровно `100`.
-- **Новая задача:** прогресс по умолчанию зависит от выбранного статуса («К выполнению» — 0, «В процессе» — 25, «На проверке» — 75, «Завершено» — 100) и при сохранении нормализуется по диапазону статуса.
-- **Пересечение задач на диаграмме Ганта:** две задачи одного сотрудника пересекаются, если `start1 <= due2 && start2 <= due1`. Обе подсвечиваются как конфликтные.
-- **Шкала Ганта:** от самой ранней даты начала минус 2 дня до самого позднего срока плюс 2 дня; максимум 120 дней (иначе шкала обрезается и выводится предупреждение). Ширина одного дня — 44 px; выходные и сегодняшний день выделяются, через шкалу проходит линия «сегодня».
-- **Отчёт:** в период попадают задачи, у которых плановый срок (`dueDate`) находится между `from` и `to` включительно; при некорректном периоде (`from > to`, пустые даты) показывается ошибка, отчёт не строится, экспорт отключён. Среднее время выполнения считается по завершённым задачам как среднее число дней от даты начала до даты завершения (не меньше 0), округлённое до одного знака.
-- **Фильтр по сотруднику в отчёте и Ганте:** зависит от выбранного отдела; при смене отдела выбранный сотрудник сбрасывается, если он не относится к новому отделу.
-
-## Валидация форм
-
-- **Сотрудник:** ФИО минимум 3 символа (пробелы нормализуются), должность обязательна, e-mail проверяется регулярным выражением и приводится к нижнему регистру. Форма использует `noValidate`, чтобы всегда показывались собственные русские сообщения.
-- **Задача:** название минимум 3 символа, обязательны исполнитель, дата начала и срок, срок не раньше даты начала, прогресс в пределах `0–100` и диапазона выбранного статуса. Форма также `noValidate`.
-- **Запись времени:** дата обязательна и не в будущем, часы — число больше 0 и не больше 24 с точностью до десятых, у сотрудника должна быть хотя бы одна задача.
-
-## Архитектура проекта
-
-```text
-MonitoringApp/
-├─ start.py                 # кроссплатформенный запуск: Node.js, зависимости, баннер, сервер, браузер
-├─ start.bat                # запуск для Windows двойным кликом
-├─ start.sh                 # запуск для macOS/Linux
-├─ index.html               # точка входа, meta и раннее применение темы
-├─ vite.config.ts           # Vite + React, host 0.0.0.0, strictPort 5173/4173
-├─ src/
-│  ├─ main.tsx, App.tsx     # провайдеры, маршрутизация, layout
-│  ├─ constants.ts, types.ts
-│  ├─ data/mockData.ts      # начальные данные: сотрудники, задачи, время
-│  ├─ store/AppDataContext.tsx  # CRUD, каскадное удаление, exportData/replaceData
-│  ├─ hooks/                # useLocalStorageState, useTheme
-│  ├─ components/           # Sidebar, Header, Layout, Modal, Toast, Notifications,
-│  │                        # TaskCard, EmployeeTable, Charts, Avatar, EmptyState
-│  ├─ pages/                # Dashboard, Employees, Tasks, Gantt, TimeTracking, Reports
-│  ├─ utils/                # date, format, metrics, csv, backup
-│  └─ styles/               # base, layout, ui, dashboard, employees, tasks, gantt,
-│                           # time-reports, responsive
-├─ package.json, package-lock.json, tsconfig*.json
-└─ .gitignore               # node_modules, dist, .tools, __pycache__, *.pyc и др.
-```
-
-- Маршрутизация — `react-router-dom`; оболочка (`Layout`) содержит боковое меню, шапку с заголовком страницы, переключателем темы и уведомлениями, а также подвал.
-- Состояние данных — React Context (`AppDataContext`) поверх `useLocalStorageState`, который читает и валидирует данные при инициализации и записывает при каждом изменении.
-- Графики — `recharts`, иконки — `lucide-react`.
-- Сборка проверяет типы (`tsc -b`) и собирает production-бандл (`vite build`).
-
-## Адаптивность и анимации
-
-- **Десктоп (> 1180 px):** боковое меню 264 px с подписями, многоколоночная сетка метрик, 4 колонки канбана, таблицы показывают все столбцы.
-- **Планшет (761–1180 px):** меню сворачивается до иконок, подписи скрыты, контент занимает остальное место; часть второстепенных столбцов таблиц скрывается.
-- **Телефон (≤ 760 px):** меню выезжает слева поверх контента (ширина 280 px) с затемнённым оверлеем и кнопкой закрытия; метрики, фильтры и отчёты выстраиваются в одну колонку; канбан — в одну колонку; Gantt и таблицы прокручиваются внутри своих контейнеров.
-- На устройствах без точного указателя / при ширине до 1024 px перетаскивание карточек дополняется выпадающим списком статуса на карточке; на десктопе список скрыт.
-- Анимации описаны в `base.css`: `fadeIn`, `modalIn`, `popIn`, `toastIn`, `pageIn`, `barGrow`, `pulseDot`; при `prefers-reduced-motion: reduce` длительности сводятся к минимуму.
-
-## Проверка работоспособности
-
-### Сборка
-
-```bash
-npm run build
-```
-
-Проходит успешно: `tsc -b` без ошибок, Vite собирает `dist/` (предупреждение о размере основного чанка > 500 КБ ожидаемо и не является ошибкой).
-
-### Ручной чек-лист
-
-**Сотрудники**
-
-- [x] Поиск по ФИО/должности/отделу/e-mail/телефону, фильтр по отделу, пустое состояние при отсутствии совпадений.
-- [x] Добавление сотрудника, валидация (короткое ФИО, пустая должность, неверный e-mail).
-- [x] Редактирование, сохранение после перезагрузки страницы.
-- [x] Удаление с подтверждением и каскадным удалением задач и записей времени.
-
-**Задачи**
-
-- [x] Фильтры по сроку: «Просроченные», «Срок сегодня», «Ближайшие 7 дней», «Все сроки»; сброс фильтров.
-- [x] Валидация: короткое название, срок раньше даты начала.
-- [x] Создание в выбранном статусе с нормализацией прогресса.
-- [x] Дублирование: копия `«… (копия)»` с теми же полями.
-- [x] Перетаскивание между колонками (нативный HTML5 drag-and-drop): перенос в «К выполнению» ограничил прогресс до 20, подсветка колонки и тосты, сброс drag-состояния.
-- [x] Смена статуса через выпадающий список на карточке: «Завершено» выставил прогресс 100 и `completedAt`, возврат в «На проверке» восстановил прогресс 95 и подсветку просрочки.
-- [x] Редактирование и удаление с каскадом записей времени.
-
-**Учёт времени**
-
-- [x] Валидация: 0 часов, больше 24 часов, будущая дата.
-- [x] Добавление записи 2,5 ч, пересчёт итога и среднего, появление первой строкой.
-- [x] Фильтр по сотруднику, удаление записи.
-- [x] Экспорт CSV: BOM, разделитель `;`, 3 строки данных для отфильтрованного сотрудника, корректное экранирование `;` и кавычек.
-
-**Диаграмма Ганта**
-
-- [x] 8 групп, 22 полосы на тестовых данных; подсветка конфликтов и просрочек, легенда, статистика, линия «сегодня».
-- [x] Фильтры по отделу и сотруднику; смена отдела сбрасывает выбранного сотрудника.
-
-**Отчёты**
-
-- [x] Пресеты «Этот месяц», «30 дней», «Квартал», значения по умолчанию.
-- [x] Фильтры по отделу и сотруднику, скрытие столбца «Отдел» на планшете.
-- [x] Некорректный период: ошибка, сводка и таблица не строятся, экспорт отключён, кнопка «Выбрать текущий месяц» возвращает корректный период.
-- [x] Экспорт CSV: BOM, `;`, 9 строк (заголовок + 8 сотрудников).
-
-**Уведомления и тема**
-
-- [x] Бейдж `6` (1 просрочка + 5 приближающихся), группы и элементы, закрытие по `Escape` и клику снаружи, переход на `/tasks` по клику на уведомление.
-- [x] Переключение темы сохраняется в `monitoring-theme` и применяется после перезагрузки.
-
-**Резервные копии**
-
-- [x] Экспорт `teampulse-backup-2026-12-17.json` (8 сотрудников, 22 задачи, 15 записей).
-- [x] Невалидный JSON, неподдерживаемая версия и ссылка на несуществующего сотрудника отклоняются с сообщением, данные не меняются.
-- [x] Валидная изменённая копия: подтверждение с количеством записей, после импорта данные заменены.
-
-**Адаптивность (headless Chrome, CDP)**
-
-- [x] Мобильный вид `390×844`: нет горизонтальной прокрутки страницы на `/`, `/employees`, `/tasks`, `/gantt`, `/time`, `/reports`; метрики и фильтры в одну колонку; бургер открывает меню (`left = 0`, ширина 280), оверлей виден, меню закрывается; в футере меню только «Экспорт данных» и «Импорт данных», подписи «Локальные данные» нет.
-- [x] Десктоп `1440×900`: ширина меню 264 px, подписи видны, бургер скрыт, переполнения нет; метрики в 4 колонки, канбан в 4 колонки, панель инструментов в одну строку, в отчётах видны все 6 столбцов.
-
-**Лаунчер**
-
-- [x] `python start.py --help`.
-- [x] Занятый порт: печатает локальный и сетевой адреса, код выхода `1`.
-- [x] Полный запуск без системного Node.js: скачивание portable Node.js LTS `v26.15.0` в `.tools`, пропуск `npm install` при готовых зависимостях, баннер с `http://localhost:5173` и `http://192.168.31.15:5173`, ответ сервера HTTP 200.
-
-## Известные ограничения
-
-- Нет серверной части, авторизации и общей базы: данные хранятся только в конкретном браузере на конкретном устройстве. У каждого браузера/профиля своя копия данных; очистка данных сайта в браузере удаляет всё.
-- Нет синхронизации между устройствами и пользователями.
-- Поле тегов задачи хранится в данных, но не редактируется через интерфейс.
-- При ручном запуске `npm run dev` без `start.py` нужен установленный Node.js 18+; `start.py` решает это сам.
-- Приложение использует `localStorage`, поэтому в приватном режиме некоторых браузеров данные могут не сохраняться после закрытия окна.
-- Для доступа с другого устройства может потребоваться разрешение в брандмауэре.
-- Основной JS-чанк больше 500 КБ (предупреждение Vite); при необходимости можно добавить ленивую загрузку страниц.
+- Нет бэкенда, авторизации, общей БД и синхронизации между устройствами/пользователями: данные живут только в `localStorage` конкретного браузера и профиля.
+- Очистка данных сайта в браузере удаляет всё; в приватном режиме некоторых браузеров сохранение после закрытия окна не гарантируется.
+- Поле `tags` у задачи хранится, валидируется, копируется при дублировании и участвует в бэкапе, но **не редактируется** в текущем интерфейсе.
+- Для доступа с другого устройства может понадобиться разрешение брандмауэра.
+- При ручном `npm run dev` без `start.py` нужен установленный Node.js 18+.
+- Основной JS-чанк больше 500 КБ; при необходимости можно добавить ленивую загрузку страниц (`React.lazy`) или ручное разбиение чанков в `vite.config.ts`.

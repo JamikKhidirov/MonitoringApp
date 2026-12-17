@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-label="Архитектура TeamPulse: start.py запускает Vite, браузер открывает React-приложение, экраны работают с AppDataContext, данные сохраняются в localStorage">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="flow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#818cf8"/>
+      <stop offset="0.5" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="flow2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#f472b6"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+    <style>
+      .t { font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; fill: #f8fafc; }
+      .h { font-size: 18px; font-weight: 700; }
+      .s { font-size: 13px; fill: #94a3b8; }
+      .mono { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-size: 12.5px; fill: #c7d2fe; }
+      .box { fill: #0f172a; stroke: rgba(148,163,184,0.32); stroke-width: 1.5; }
+      .box-i { fill: rgba(99,102,241,0.16); stroke: rgba(129,140,248,0.6); }
+      .box-c { fill: rgba(34,211,238,0.12); stroke: rgba(34,211,238,0.55); }
+      .box-g { fill: rgba(16,185,129,0.12); stroke: rgba(52,211,153,0.55); }
+      .box-a { fill: rgba(245,158,11,0.12); stroke: rgba(245,158,11,0.55); }
+      .dash { stroke: url(#flow); stroke-width: 2.5; fill: none; stroke-dasharray: 8 8; animation: dashmove 1.2s linear infinite; }
+      .dash2 { stroke: url(#flow2); stroke-width: 2.5; fill: none; stroke-dasharray: 8 8; animation: dashmove 1.6s linear infinite; }
+      @keyframes dashmove { to { stroke-dashoffset: -32; } }
+      @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.55; transform: scale(0.96); } }
+      .pulse { animation: pulse 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+
+  <rect width="1200" height="430" rx="26" fill="url(#bg)"/>
+
+  <!-- Title -->
+  <g transform="translate(36 26)">
+    <circle cx="8" cy="10" r="5" fill="#34d399">
+      <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="24" y="15" class="t" font-size="16" font-weight="700">Архитектура и поток данных TeamPulse</text>
+    <text x="396" y="15" class="s">реактивный поток · localStorage · резервные копии и CSV</text>
+  </g>
+
+  <!-- Row 1: runtime architecture -->
+  <g transform="translate(36 72)">
+    <!-- pages -->
+    <g filter="url(#shadow)">
+      <rect class="box box-i" width="236" height="132" rx="18"/>
+    </g>
+    <text x="18" y="30" class="t h">Экраны</text>
+    <text x="18" y="49" class="mono">src/pages/*.tsx</text>
+    <text x="18" y="74" class="s">Dashboard · Employees · Tasks</text>
+    <text x="18" y="92" class="s">Gantt · TimeTracking · Reports</text>
+    <text x="18" y="114" class="s">UI, фильтры, формы, графики</text>
+
+    <!-- components -->
+    <g transform="translate(292 0)" filter="url(#shadow)">
+      <rect class="box box-c" width="236" height="132" rx="18"/>
+    </g>
+    <g transform="translate(292 0)">
+      <text x="18" y="30" class="t h">Компоненты</text>
+      <text x="18" y="49" class="mono">src/components/*.tsx</text>
+      <text x="18" y="74" class="s">Layout · Header · Sidebar</text>
+      <text x="18" y="92" class="s">Modal · Toast · TaskCard</text>
+      <text x="18" y="114" class="s">Notifications · Charts · Avatar</text>
+    </g>
+
+    <!-- context -->
+    <g transform="translate(584 0)" filter="url(#shadow)">
+      <rect class="box box-g" width="250" height="132" rx="18"/>
+    </g>
+    <g transform="translate(584 0)">
+      <text x="18" y="30" class="t h">Состояние</text>
+      <text x="18" y="49" class="mono">AppDataContext.tsx</text>
+      <text x="18" y="74" class="s">add / update / delete / move</text>
+      <text x="18" y="92" class="s">exportData · replaceData</text>
+      <text x="18" y="114" class="s">каскады · нормализация прогресса</text>
+    </g>
+
+    <!-- localStorage -->
+    <g transform="translate(890 0)" filter="url(#shadow)">
+      <rect class="box box-a" width="238" height="132" rx="18"/>
+    </g>
+    <g transform="translate(890 0)">
+      <text x="18" y="30" class="t h">Хранилище</text>
+      <text x="18" y="49" class="mono">localStorage</text>
+      <text x="18" y="74" class="s">monitoring-app-data-v1</text>
+      <text x="18" y="92" class="s">monitoring-theme</text>
+      <text x="18" y="114" class="s">валидация isValidAppData</text>
+    </g>
+
+    <!-- connectors row 1 -->
+    <path class="dash" d="M236 66 H292"/>
+    <path class="dash" d="M528 66 H584"/>
+    <path class="dash" d="M834 66 H890"/>
+    <circle r="4.5" fill="#a5b4fc">
+      <animateMotion dur="2.4s" repeatCount="indefinite" path="M236 66 H292"/>
+    </circle>
+    <circle r="4.5" fill="#67e8f9">
+      <animateMotion dur="2.4s" repeatCount="indefinite" path="M528 66 H584"/>
+    </circle>
+    <circle r="4.5" fill="#6ee7b7">
+      <animateMotion dur="2.4s" repeatCount="indefinite" path="M834 66 H890"/>
+    </circle>
+
+    <!-- second row: launcher + outputs -->
+    <g transform="translate(0 164)" filter="url(#shadow)">
+      <rect class="box" width="236" height="118" rx="18"/>
+    </g>
+    <g transform="translate(0 164)">
+      <text x="18" y="30" class="t h">Запуск</text>
+      <text x="18" y="49" class="mono">start.py · start.bat · start.sh</text>
+      <text x="18" y="74" class="s">Python 3.8+ → Node.js LTS</text>
+      <text x="18" y="92" class="s">npm install (если нужно)</text>
+      <text x="18" y="110" class="s">баннер со ссылками</text>
+    </g>
+
+    <g transform="translate(292 164)" filter="url(#shadow)">
+      <rect class="box box-i" width="236" height="118" rx="18"/>
+    </g>
+    <g transform="translate(292 164)">
+      <text x="18" y="30" class="t h">Vite dev server</text>
+      <text x="18" y="49" class="mono">vite --host 0.0.0.0</text>
+      <text x="18" y="74" class="s">порт 5173 · strictPort</text>
+      <text x="18" y="92" class="s">http://localhost:5173</text>
+      <text x="18" y="110" class="mono">http://&lt;LAN-IP&gt;:5173</text>
+    </g>
+
+    <g transform="translate(584 164)" filter="url(#shadow)">
+      <rect class="box box-c" width="250" height="118" rx="18"/>
+    </g>
+    <g transform="translate(584 164)">
+      <text x="18" y="30" class="t h">Браузер</text>
+      <text x="18" y="49" class="mono">index.html → src/main.tsx</text>
+      <text x="18" y="74" class="s">React 19 + React Router</text>
+      <text x="18" y="92" class="s">тема до первой отрисовки</text>
+      <text x="18" y="110" class="s">Recharts · Lucide · CSS</text>
+    </g>
+
+    <g transform="translate(890 164)" filter="url(#shadow)">
+      <rect class="box box-g" width="238" height="118" rx="18"/>
+    </g>
+    <g transform="translate(890 164)">
+      <text x="18" y="30" class="t h">Экспорт</text>
+      <text x="18" y="49" class="mono">backup.ts · csv.ts</text>
+      <text x="18" y="74" class="s">JSON-бэкап: экспорт / импорт</text>
+      <text x="18" y="92" class="s">CSV журнала и отчёта</text>
+      <text x="18" y="110" class="s">скачивание через Blob</text>
+    </g>
+
+    <!-- connectors row 2 -->
+    <path class="dash2" d="M236 223 H292"/>
+    <path class="dash2" d="M528 223 H584"/>
+    <path class="dash2" d="M834 223 H890"/>
+    <circle r="4.5" fill="#fbbf24">
+      <animateMotion dur="2.8s" repeatCount="indefinite" path="M236 223 H292"/>
+    </circle>
+    <circle r="4.5" fill="#f472b6">
+      <animateMotion dur="2.8s" repeatCount="indefinite" path="M528 223 H584"/>
+    </circle>
+    <circle r="4.5" fill="#6ee7b7">
+      <animateMotion dur="2.8s" repeatCount="indefinite" path="M834 223 H890"/>
+    </circle>
+
+    <!-- connector between browser and context -->
+    <path d="M792 164 V110" stroke="rgba(148,163,184,0.35)" stroke-width="2" stroke-dasharray="4 6"/>
+    <text x="804" y="150" class="s">React Context</text>
+  </g>
+
+  <!-- footer note -->
+  <g transform="translate(36 392)">
+    <text x="0" y="14" class="s">Поток: экран → действие пользователя → метод контекста → нормализация и каскады → useLocalStorageState → localStorage → ререндер экранов.</text>
+  </g>
+</svg>
